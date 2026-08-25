@@ -1,7 +1,7 @@
 ---
 title: Chaotic Systems, Realtime Particle Simulations and 3D Rendering
 description: Simulating multiple independent particles following a chaotic ODE, and rendering particle trails with Three.js.
-date: 2026-08-13
+date: 2026-08-26
 ---
 
 <script>
@@ -21,11 +21,9 @@ date: 2026-08-13
     - [Chaotic Systems](#chaotic-systems)
     - [The Lorenz System](#the-lorenz-system)
     - [Numerically Integrating Chaotic Systems](#numerically-integrating-chaotic-systems)
-    - [Adaptive Integrators](#adaptive-integrators)
 - [Part 2: Trail Rendering](#part-2-trail-rendering)
     - [Timestep Interpolation](#timestep-interpolation)
     - [Drawing Lines](#drawing-lines)
-    - [Ring Buffers](#ring-buffers)
     - [Shaders](#shaders)
     - [Colors](#colors)
 - [Final Result](#final-result)
@@ -110,40 +108,46 @@ $$
 
 so if we can reduce $\epsilon_{\textrm{max}}$ from fancy integration methods, it will contribute to increasing the prediction horizon $t_{\textrm{max}}$. Although it is logarithmic in the error, so increasing the horizon requires exponentially more effort from the integrator.
 
-Before the next section, I'll just note that integration accuracy doesn't actually matter for visualizing it here, as all trajectories stay on the attractor anyways. Or put another way, it does matter for an individual trajectory, but not really for visualizing the attractor itself with a set of trajectories, which is kind of what this is building up to.
-
-#### Adaptive Integrators
-
-todo
+Also note that integration accuracy doesn't actually matter for visualizing it here, as all trajectories stay on the attractor anyways. Or put another way, it does matter for an individual trajectory, but not really for visualizing the attractor itself with a set of trajectories, which is kind of what this is building up to.
 
 ### Part 2: Trail Rendering
 
-todo
-
 #### Timestep Interpolation
 
-todo
+To make things look more interesting visually, each particle is rendered with the trail. To do this, save not just the particle position, but also the history. This is done in an efficient way with ring buffers and lots of index manipulations to avoid having to allocate memory dynamically at runtime.
+
+So every iteration of the particle simulation, update the current particle index and insert the position from the simulator. It currently uses the Dormand-Prince 5 method as an adaptive timestep integration algorithm, but the simulator is still running on a fixed timestep in between particle position saves.
+
+To draw in the smoothest way possible, the rendering should use the same update frequency as the refresh rate of the current display. Because of the fixed physics frequency, these will rarely align. So what the overall system does is keep track of a timestep accumulator that increments with the deltatime of the rendering loop. Whenever the accumulator is greater than a physics timestep, then do an iteration of the simulation state. Depending on the display refresh rate and the chosen fixed physics frequency, it can either do multiple physics updates per rendered frame, or multiple renders per each physics update. On average.
+
+Because the timings doesn't work out exactly, the previous simulation state is also saved, and the exact state to be rendered is found by linearly interpolating between those two states.
 
 #### Drawing Lines
 
-todo
+Turns out to be non-trivial.
 
-#### Ring Buffers
+Using simple line drawing algorithms like Bresenham kind of gives lines with a width of 1. Which is not really what this rendering is trying to do. There are different ways to add some width, but they all involve constructing a mesh. For example a series of rectangles like what is done here. This is also called a ribbon.
 
-todo
+For each two points in a particle trail, the goal is then to draw a rectangle. This is done by finding the delta position vector, finding the camera position vector and taking the cross product of these two. This new vector then points in a direction which is perpendicular to both the camera and to the direction of the particle.
+
+Given the current and the previous particle positions, adding and subtracting this new perpendicular vector then gives four points each making up the corner of the rectangle. It is also easy to scale the width like this.
 
 #### Shaders
 
-todo minimize data transfers between vram and ram
+Computing the ribbon mesh for every particle, at every iteration is very slow. It is possible to construct the ribbon mesh with a ring buffer as well, and only update the latest. But we are drawing on the GPU anyways, and GPUs work best when the amount of data transfers are minimized. So it is also possible to construct the ribbon mesh directly on the GPU using a vertex shader.
+
+A vertex shader is kind of meant to be run for every point in a mesh, and transform the position so it makes sense with respect to the camera. But they can be used in more creative ways. Here the particle positions are sent to VRAM by embedding them in a texture. And the points in the mesh is instead based on particle and trail indexes, along with which side of the rectangle it is on. This means that the vertex shader runs once for every combination of particle index, trail index and side of the rectangle.
 
 #### Colors
 
-todo
+As the colors of each particle trail is based on the positions and velocities, they are computed in the vertex shader and passed along to the fragment shader. There's also a lot of additional color state variables just meant to make it look more interesting that are passed in as uniforms.
+
+The two main ways that colors are set is that the angle between the x and y components of the particle velocity is mapped to a hue value, and that the alpha value is based on the age of the position so each trail fade out. The hue value is then stretched to cover some range of 0 to 360 as with HSL colors, while the saturation and light is based on a global state that changes randomly. These are then mapped to RGB in the shader.
 
 ### Final Result
-
-todo
 
 <div class="h-[500px] [&>div]:h-full">
     <ParticleCanvas />
 </div>
+
+The full source code can be found <a href="https://github.com/aljhn/aljhn.github.io/tree/main/src/lib/particles" class="text-linklight dark:text-linkdark font-semibold hover:underline">here</a> implemented with TypeScript and GLSL.
