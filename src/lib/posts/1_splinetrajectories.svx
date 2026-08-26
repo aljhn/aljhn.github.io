@@ -8,7 +8,9 @@ date: 2026-07-11
     import Figure from "$lib/Figure.svelte";
     import { resolve } from "$app/paths";
     import plot1_1 from "$lib/posts/images/plot_1_1.png?enhanced";
+    import plot1_1_dark from "$lib/posts/images/plot_1_1_dark.png?enhanced";
     import plot1_2 from "$lib/posts/images/plot_1_2.png?enhanced";
+    import plot1_2_dark from "$lib/posts/images/plot_1_2_dark.png?enhanced";
 </script>
 
 <div class="toc rounded-xl border border-bglight-2 shadow-xl bg-bglight-1 px-10 py-2 dark:bg-bgdark-1 dark:border-bgdark-2">
@@ -39,6 +41,7 @@ Let's first construct a continuous representation of the trajectories using spli
 
 <Figure
     src={plot1_1}
+    darksrc={plot1_1_dark}
     alt="Particle trajectory"
     caption="Example particle trajectory with irregularly spaced samples."
 />
@@ -124,6 +127,7 @@ which is solvable as long as $t_i \neq t_{i + 1}$, and can be solved symbolicall
 
 <Figure
     src={plot1_2}
+    darksrc={plot1_2_dark}
     alt="Example cubic spline"
     caption="Example cubic spline in 2 dimensions."
 />

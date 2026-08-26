@@ -27,7 +27,9 @@ export async function load() {
                 };
             })
         )
-    ).filter((entry) => { return entry !== null; });
+    ).filter((entry) => {
+        return entry !== null;
+    });
 
     entries.sort((a, b) => b.id - a.id);
 

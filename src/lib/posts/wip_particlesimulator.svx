@@ -73,7 +73,7 @@ The system is defined as the following 3-dimensional nonlinear ODE:
 
 $$
 \begin{align*}
-\dot{x} &= \sigma (x - y) \\
+\dot{x} &= \sigma (y - x) \\
 \dot{y} &= x (\rho - z) - y \\
 \dot{z} &= x y - \beta z
 \end{align*}

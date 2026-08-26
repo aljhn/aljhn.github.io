@@ -8,8 +8,11 @@ date: 2026-07-11
     import Figure from "$lib/Figure.svelte";
     import { resolve } from "$app/paths";
     import plot2_1 from "$lib/posts/images/plot_2_1.png?enhanced";
+    import plot2_1_dark from "$lib/posts/images/plot_2_1_dark.png?enhanced";
     import plot2_2 from "$lib/posts/images/plot_2_2.png?enhanced";
+    import plot2_2_dark from "$lib/posts/images/plot_2_2_dark.png?enhanced";
     import plot2_3 from "$lib/posts/images/plot_2_3.png?enhanced";
+    import plot2_3_dark from "$lib/posts/images/plot_2_3_dark.png?enhanced";
 </script>
 
 <div class="toc rounded-xl border border-bglight-2 shadow-xl bg-bglight-1 px-10 py-2 dark:bg-bgdark-1 dark:border-bgdark-2">
@@ -47,6 +50,7 @@ As trajectories in 3D will never intersect exactly, it is not enough to just sol
 
 <Figure
     src={plot2_1}
+    darksrc={plot2_1_dark}
     alt="3D trajectories"
     caption="Example 3D trajectories."
 />
@@ -139,6 +143,7 @@ One thing to realize is that every polynomial root lies in between two stationar
 
 <Figure
     src={plot2_2}
+    darksrc={plot2_2_dark}
     alt="Polynomial with roots"
     caption="Fifth-degree polynomial with roots highlighted. Notice how all the roots are either located between two stationary points, or before and after the last stationary points."
 />
@@ -192,6 +197,7 @@ here assuming that the splines just continue with the first and last segment out
 
 <Figure
     src={plot2_3}
+    darksrc={plot2_3_dark}
     alt="Spline trajectories at different knot points."
     caption="Spline trajectories at different knot points. Intervals between consecutive timepoints highlighted."
 />

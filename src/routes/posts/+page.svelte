@@ -15,7 +15,9 @@
                 href={resolve(`/posts/${post.slug}`)}
                 class="bg-bglight-2 dark:bg-bgdark-2 darkModeFade rounded-xl shadow-xl flex"
             >
-                <div class="bg-bglight-3 dark:bg-bgdark-3 darkModeFade rounded-xl shadow-xl flex items-center justify-center px-10">
+                <div
+                    class="bg-bglight-3 dark:bg-bgdark-3 darkModeFade rounded-xl shadow-xl flex items-center justify-center px-10"
+                >
                     <p class="text-textlight-1 dark:text-textdark-1 darkModeFade text-xl font-semibold">{post.id}</p>
                 </div>
                 <div class="px-5 py-5">
