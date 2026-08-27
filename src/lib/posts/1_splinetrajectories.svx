@@ -52,19 +52,19 @@ Given a set of $n$ states:
 
 $$
 \begin{align*}
-& (t_0, \bm{p}_0, \bm{v}_0) \\
-& (t_1, \bm{p}_1, \bm{v}_1) \\
+& (t_0, \mathbf{p}_0, \mathbf{v}_0) \\
+& (t_1, \mathbf{p}_1, \mathbf{v}_1) \\
 & \dots \\
-& (t_{n - 1}, \bm{p}_{n - 1}, \bm{v}_{n - 1})
+& (t_{n - 1}, \mathbf{p}_{n - 1}, \mathbf{v}_{n - 1})
 \end{align*}
 $$
 
-here assumed to be 3-dimensional, construct a function $\bm{f} : \mathbb{R} \rightarrow \mathbb{R}^3$ that perfectly hits each of these states:
+here assumed to be 3-dimensional, construct a function $\mathbf{f} : \mathbb{R} \rightarrow \mathbb{R}^3$ that perfectly hits each of these states:
 
 $$
 \begin{align*}
-\bm{f}(t_i) &= \bm{p}_i \\
-\bm{f}'(t_i) &= \bm{v}_i
+\mathbf{f}(t_i) &= \mathbf{p}_i \\
+\mathbf{f}'(t_i) &= \mathbf{v}_i
 \end{align*}
 $$
 
@@ -194,13 +194,13 @@ An alternative is to just use $u_i(t) = t - t_i$, as this avoids the rescaling, 
 Let's now go back to the original 3-dimensional trajectories. Extending splines to work in $3$ dimensions is as easy as using a separate spline for each coordinate, and concatenating in a vector. Each spline segment is found by independently estimating the coefficients for that segment and coordinate. For cubic splines this becomes:
 
 $$
-\bm{f}_i(t) = \begin{bmatrix} x_i(t) \\ y_i(t) \\ z_i(t) \end{bmatrix} = \begin{bmatrix} a_{x, i} t^3 + b_{x, i} t^2 + c_{x, i} t + d_{x, i} \\ a_{y, i} t^3 + b_{y, i} t^2 + c_{y, i} t + d_{y, i} \\ a_{z, i} t^3 + b_{z, i} t^2 + c_{z, i} t + d_{z, i} \end{bmatrix}
+\mathbf{f}_i(t) = \begin{bmatrix} x_i(t) \\ y_i(t) \\ z_i(t) \end{bmatrix} = \begin{bmatrix} a_{x, i} t^3 + b_{x, i} t^2 + c_{x, i} t + d_{x, i} \\ a_{y, i} t^3 + b_{y, i} t^2 + c_{y, i} t + d_{y, i} \\ a_{z, i} t^3 + b_{z, i} t^2 + c_{z, i} t + d_{z, i} \end{bmatrix}
 $$
 
 Another way to interpret 3D splines is as follows:
 
 $$
-\bm{f}_i(t) = \begin{bmatrix} a_{x, i} \\ a_{y, i} \\ a_{z, i} \end{bmatrix} t^3 + \begin{bmatrix} b_{x, i} \\ b_{y, i} \\ b_{z, i} \end{bmatrix} t^2 + \begin{bmatrix} c_{x, i} \\ c_{y, i} \\ c_{z, i} \end{bmatrix} t + \begin{bmatrix} d_{x, i} \\ d_{y, i} \\ d_{z, i} \end{bmatrix}
+\mathbf{f}_i(t) = \begin{bmatrix} a_{x, i} \\ a_{y, i} \\ a_{z, i} \end{bmatrix} t^3 + \begin{bmatrix} b_{x, i} \\ b_{y, i} \\ b_{z, i} \end{bmatrix} t^2 + \begin{bmatrix} c_{x, i} \\ c_{y, i} \\ c_{z, i} \end{bmatrix} t + \begin{bmatrix} d_{x, i} \\ d_{y, i} \\ d_{z, i} \end{bmatrix}
 $$
 
 meaning one cubic spline with the coefficients as vectors. This is of course the same mathematically, but can be important to consider when implementing it in code. Basically vector of splines vs spline of vectors.

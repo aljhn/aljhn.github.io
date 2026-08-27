@@ -39,7 +39,7 @@ This is a followup to this <a href={resolve("/posts/1_splinetrajectories")} clas
 Let's now assume that we have two different rigid bodies moving through 3D space, and each rigid body has a trajectory given with 3D cubic splines:
 
 $$
-\bm{f}_i(t) = \begin{bmatrix} f_{x, i}(t) \\ f_{y, i}(t) \\ f_{z, i}(t) \end{bmatrix} = \begin{bmatrix} a_{x, i} t^3 + b_{x, i} t^2 + c_{x, i} t + d_{x, i} \\ a_{y, i} t^3 + b_{y, i} t^2 + c_{y, i} t + d_{y, i} \\ a_{z, i} t^3 + b_{z, i} t^2 + c_{z, i} t + d_{z, i} \end{bmatrix}
+\mathbf{f}_i(t) = \begin{bmatrix} f_{x, i}(t) \\ f_{y, i}(t) \\ f_{z, i}(t) \end{bmatrix} = \begin{bmatrix} a_{x, i} t^3 + b_{x, i} t^2 + c_{x, i} t + d_{x, i} \\ a_{y, i} t^3 + b_{y, i} t^2 + c_{y, i} t + d_{y, i} \\ a_{z, i} t^3 + b_{z, i} t^2 + c_{z, i} t + d_{z, i} \end{bmatrix}
 $$
 
 defined for each segment $i \in \begin{Bmatrix} 0, 1, \dots, n - 1 \end{Bmatrix}$.
@@ -55,19 +55,19 @@ As trajectories in 3D will never intersect exactly, it is not enough to just sol
     caption="Example 3D trajectories."
 />
 
-Begin by looking at the distance between two trajectories over a single spline segment $\bm{f}_i(t)$ and $\bm{g}_i(t)$. For now, let's also assume that the spline segments start and end at the same timepoints. Define the trajectory difference as $\bm{h}_i(t) = \bm{f}_i(t) - \bm{g}_i(t)$, which is another polynomial of the same degree. The distance function at spline segment $i$ can then be expressed as:
+Begin by looking at the distance between two trajectories over a single spline segment $\mathbf{f}_i(t)$ and $\mathbf{g}_i(t)$. For now, let's also assume that the spline segments start and end at the same timepoints. Define the trajectory difference as $\mathbf{h}_i(t) = \mathbf{f}_i(t) - \mathbf{g}_i(t)$, which is another polynomial of the same degree. The distance function at spline segment $i$ can then be expressed as:
 
 $$
 \begin{align*}
-d_i(t) &= || \bm{f}_i(t) - \bm{g}_i(t) ||_2^2 \\ 
-&= || \bm{h}_i(t) ||_2^2 \\
+d_i(t) &= || \mathbf{f}_i(t) - \mathbf{g}_i(t) ||_2^2 \\ 
+&= || \mathbf{h}_i(t) ||_2^2 \\
 &= h_{x, i}(t)^2 + h_{y, i}(t)^2 + h_{z, i}(t)^2
 \end{align*}
 $$
 
 for $t \in [t_i, t_{i + 1}]$, and using the $L^2$ norm for the induced distance metric.
 
-If $\bm{f}_i(t)$ and $\bm{g}_i(t)$ are vectors made up of cubic polynomials, then $d_i(t)$ is now a single polynomial of degree $6$. Finding the minimum distance over the segment interval is then equivalent minimizing this function over the interval:
+If $\mathbf{f}_i(t)$ and $\mathbf{g}_i(t)$ are vectors made up of cubic polynomials, then $d_i(t)$ is now a single polynomial of degree $6$. Finding the minimum distance over the segment interval is then equivalent minimizing this function over the interval:
 
 $$
 \begin{align*}
@@ -182,14 +182,14 @@ So when searching for roots, it is enough to limit the search to inside $[- \alp
 
 So far, the assumption has been that spline segments for the two trajectories have been at the same time interval. But one of the original motivations of using splines is because it works with irregularly sampled timepoints, so let's correct this now.
 
-Let's explain with an example, and say that we have these $7$ timepoints: $t_0, t_1, t_2, t_3, t_4, t_5, t_6$, and that $t_i < t_{i + 1}$. Then we'll say that trajectory $1$ is given at $t_0, t_2, t_4, t_6$, with spline segments: $\bm{f}_0(t)$ at $[t_0, t_2)$, $\bm{f}_2(t)$ at $[t_2, t_4)$ and $\bm{f}_4(t)$ at $[t_4, t_6)$. Trajectory $2$ is given at $t_1, t_3, t_5$ with spline segments $\bm{g}_1(t)$ at $[t_1, t_3)$ and $\bm{g}_3(t)$ at $[t_3, t_5)$. When searching for the minimum distance, we need to split the intervals up with corresponding spline segments:
+Let's explain with an example, and say that we have these $7$ timepoints: $t_0, t_1, t_2, t_3, t_4, t_5, t_6$, and that $t_i < t_{i + 1}$. Then we'll say that trajectory $1$ is given at $t_0, t_2, t_4, t_6$, with spline segments: $\mathbf{f}_0(t)$ at $[t_0, t_2)$, $\mathbf{f}_2(t)$ at $[t_2, t_4)$ and $\mathbf{f}_4(t)$ at $[t_4, t_6)$. Trajectory $2$ is given at $t_1, t_3, t_5$ with spline segments $\mathbf{g}_1(t)$ at $[t_1, t_3)$ and $\mathbf{g}_3(t)$ at $[t_3, t_5)$. When searching for the minimum distance, we need to split the intervals up with corresponding spline segments:
 
 $$
 \begin{align*}
-[t_0, t_2) \rightarrow \bm{h}(t) = \bm{f}_0(t) - \bm{g}_1(t) \\
-[t_2, t_3) \rightarrow \bm{h}(t) = \bm{f}_2(t) - \bm{g}_1(t) \\
-[t_3, t_4) \rightarrow \bm{h}(t) = \bm{f}_2(t) - \bm{g}_3(t) \\
-[t_4, t_6) \rightarrow \bm{h}(t) = \bm{f}_4(t) - \bm{g}_3(t) \\
+[t_0, t_2) \rightarrow \mathbf{h}(t) = \mathbf{f}_0(t) - \mathbf{g}_1(t) \\
+[t_2, t_3) \rightarrow \mathbf{h}(t) = \mathbf{f}_2(t) - \mathbf{g}_1(t) \\
+[t_3, t_4) \rightarrow \mathbf{h}(t) = \mathbf{f}_2(t) - \mathbf{g}_3(t) \\
+[t_4, t_6) \rightarrow \mathbf{h}(t) = \mathbf{f}_4(t) - \mathbf{g}_3(t) \\
 \end{align*}
 $$
 
@@ -208,21 +208,21 @@ Then solve the minimization problem for each of these intervals, and get the glo
 
 1. Inputs: timepoints, positions and velocities
     * Trajectory $1$ with $n$ states:
-        * $(t_{1, 0}, \bm{p}_{1, 0}, \bm{v}_{1, 0})$
-        * $(t_{1, 1}, \bm{p}_{1, 1}, \bm{v}_{1, 1})$
+        * $(t_{1, 0}, \mathbf{p}_{1, 0}, \mathbf{v}_{1, 0})$
+        * $(t_{1, 1}, \mathbf{p}_{1, 1}, \mathbf{v}_{1, 1})$
         * $\dots$
-        * $(t_{1, n}, \bm{p}_{1, n}, \bm{v}_{1, n})$
+        * $(t_{1, n}, \mathbf{p}_{1, n}, \mathbf{v}_{1, n})$
     * Trajectory $2$ with $m$ states:
-        * $(t_{2, 0}, \bm{p}_{2, 0}, \bm{v}_{2, 0})$
-        * $(t_{2, 1}, \bm{p}_{2, 1}, \bm{v}_{2, 1})$
+        * $(t_{2, 0}, \mathbf{p}_{2, 0}, \mathbf{v}_{2, 0})$
+        * $(t_{2, 1}, \mathbf{p}_{2, 1}, \mathbf{v}_{2, 1})$
         * $\dots$
-        * $(t_{2, m}, \bm{p}_{2, m}, \bm{v}_{2, m})$
+        * $(t_{2, m}, \mathbf{p}_{2, m}, \mathbf{v}_{2, m})$
 2. Compute cubic spline segments:
-    * $\begin{matrix} \bm{f}_0(t), \bm{f}_1(t), \dots, \bm{f}_n(t) \end{matrix}$
-    * $\begin{matrix} \bm{g}_0(t), \bm{g}_1(t), \dots, \bm{g}_m(t) \end{matrix}$
+    * $\begin{matrix} \mathbf{f}_0(t), \mathbf{f}_1(t), \dots, \mathbf{f}_n(t) \end{matrix}$
+    * $\begin{matrix} \mathbf{g}_0(t), \mathbf{g}_1(t), \dots, \mathbf{g}_m(t) \end{matrix}$
 3. Take the union of all the timepoints of both trajectories, and sort them in ascending order
 4. For each pair of timepoints, find the two spline segments that are defined in this interval
-5. Compute the spline segment difference $\bm{h}(t)$ and solve the minimization problem with the polynomial root finding method
+5. Compute the spline segment difference $\mathbf{h}(t)$ and solve the minimization problem with the polynomial root finding method
 6. Find the global minimum over all the results from the minimization problems
 
 An example implementation in Python can be found <a href="https://github.com/aljhn/spline_intersections" class="text-linklight dark:text-linkdark font-semibold hover:underline">here</a>.
