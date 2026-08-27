@@ -1,13 +1,21 @@
 ---
 title: Chaotic Systems, Realtime Particle Simulations and 3D Rendering
 description: Simulating multiple independent particles following a chaotic ODE, and rendering particle trails with Three.js.
-date: 2026-08-26
+date: 2026-08-28
 ---
 
 <script>
     import { resolve } from "$app/paths";
 
     import ParticleCanvas from "$lib/particles/Canvas.svelte";
+
+    import Figure from "$lib/Figure.svelte";
+    import plot1 from "$lib/posts/images/p3/plot1.png?enhanced";
+    import plot1_dark from "$lib/posts/images/p3/plot1_dark.png?enhanced";
+    import plot2 from "$lib/posts/images/p3/plot2.png?enhanced";
+    import plot2_dark from "$lib/posts/images/p3/plot2_dark.png?enhanced";
+    import plot3 from "$lib/posts/images/p3/plot3.png?enhanced";
+    import plot3_dark from "$lib/posts/images/p3/plot3_dark.png?enhanced";
 </script>
 
 <div class="toc rounded-xl border border-bglight-2 shadow-xl bg-bglight-1 px-10 py-2 dark:bg-bgdark-1 dark:border-bgdark-2">
@@ -81,8 +89,12 @@ $$
 
 with three parameters: $\sigma, \rho, \beta$. The specific values of these parameters will greatly influence the behavior of the overall system, containing multiple bifurcation points. The most common parameters to use for chaotic behavior are: $\sigma = 10, \rho = 28, \beta = 8 / 3$, which gives three unstable equilibrium points: the origin is always an equilibrium point, and two others in the centers of the two discs of the attractor.
 
-TODO: image of lorenz attractor
-Also called butterfly attractor (maybe partially because of the relation to the butterfly effect).
+<Figure
+    src={plot1}
+    darksrc={plot1_dark}
+    alt="Lorenz attractor"
+    caption="Lorenz butterfly attractor. Name is probably related partially to the looks, partially for the butterfly effect."
+/>
 
 #### Numerically Integrating Chaotic Systems
 
@@ -110,7 +122,12 @@ so if we can reduce $\epsilon_{\textrm{max}}$ from fancy integration methods, it
 
 Also note that integration accuracy doesn't actually matter for visualizing it here, as all trajectories stay on the attractor anyways. Or put another way, it does matter for an individual trajectory, but not really for visualizing the attractor itself with a set of trajectories, which is kind of what this is building up to.
 
-TODO: plot showing diverging trajectories
+<Figure
+    src={plot2}
+    darksrc={plot2_dark}
+    alt="Diverging trajectories"
+    caption="Top plot shows how two trajectories with almost the same initial conditions start diverging after some time. Bottom plot shows the norm of the difference between them. Notice how the difference has a section where it increases linearly on a log scale."
+/>
 
 ### Part 2: Trail Rendering
 
@@ -124,7 +141,12 @@ To draw in the smoothest way possible, the rendering should use the same update 
 
 Because the timings don't work out exactly, the previous simulation state is also saved, and the exact state to be rendered is found by linearly interpolating between those two states.
 
-TODO: image showing timesteps not aligning and needing interpolation
+<Figure
+    src={plot3}
+    darksrc={plot3_dark}
+    alt="Different frequencies"
+    caption="Blue dots represent the physics updates. Orange dots represent the rendering updates. So for a given orange dot, interpolate the physics state between the two physics states around it."
+/>
 
 #### Drawing Lines
 
@@ -148,12 +170,12 @@ As the colors of each particle trail is based on the positions and velocities, t
 
 The two main ways that colors are set is that the angle between the x and y components of the particle velocity is mapped to a hue value, and that the alpha value is based on the age of the position so each trail fade out. The hue value is then stretched to cover some range of 0 to 360 as with HSL colors, while the saturation and light are based on a global state that changes randomly. These are then mapped to RGB in the shader.
 
-TODO: HSL color image showing how it works
-
 ### Final Result
 
 <div class="h-[500px] [&>div]:h-full">
     <ParticleCanvas />
 </div>
+
+Orbit controls are also implemented, so try dragging it around to see from other angles, or zoom in and out.
 
 The full source code can be found <a href="https://github.com/aljhn/aljhn.github.io/tree/main/src/lib/particles" class="text-linklight dark:text-linkdark font-semibold hover:underline">here</a> implemented with TypeScript and GLSL.
