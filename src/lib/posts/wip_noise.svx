@@ -1,0 +1,73 @@
+---
+title: Curl Noise, Line Integral Convolution and Shaders
+description: TODO
+date: 2026-12-27
+---
+
+<script>
+    import { resolve } from "$app/paths";
+</script>
+
+<div class="toc rounded-xl border border-bglight-2 shadow-xl bg-bglight-1 px-10 py-2 dark:bg-bgdark-1 dark:border-bgdark-2">
+
+<p class="font-semibold text-textlight-1 dark:text-textdark-1">
+    Contents
+</p>
+
+- [Part 1: Scalar Noise Fields](#part-1-scalar-noise-fields)
+    - [White Noise](#white-noise)
+    - [Value Noise](#value-noise)
+    - [Perlin Noise](#perlin-noise)
+    - [Making it Periodic](#making-it-periodic)
+    - [Domain Warping](#domain-warping)
+- [Part 2: Vector Noise Fields](#part-2-vector-noise-fields)
+    - [Curl Noise](#curl-noise)
+    - [Line Integral Convolution](#line-integral-convolution)
+    - [Skyboxing](#skyboxing)
+    - [Shaders](#shaders)
+
+</div>
+
+### Part 1: Scalar Noise Fields
+
+todo
+
+#### White Noise
+
+todo
+
+#### Value Noise
+
+todo
+
+#### Perlin Noise
+
+todo
+
+### Making it Periodic
+
+todo
+
+### Domain Warping
+
+todo
+
+### Part 2: Vector Noise Fields
+
+todo
+
+#### Curl Noise
+
+todo
+
+#### Line Integral Convolution
+
+todo
+
+### Skyboxing
+
+todo
+
+### Shaders
+
+todo

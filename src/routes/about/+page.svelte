@@ -15,7 +15,7 @@
             paragraphs: [
                 "I am particularly interested in the combination of deep learning and dynamical systems. This includes methods like Neural Ordinary Differential Equations, Physics Informed Neural Networks and Neural Operators.",
                 "I also have a more general interest in deep learning, including applied areas like computer vision and LLMs.",
-                "And I like math, especially subjects like: dynamical systems theory, functional analysis and optimization."
+                "And I like math, especially areas related to dynamical systems theory, functional analysis and optimization."
             ]
         },
         {

@@ -5,8 +5,6 @@ date: 2026-08-28
 ---
 
 <script>
-    import { resolve } from "$app/paths";
-
     import ParticleCanvas from "$lib/particles/Canvas.svelte";
 
     import Figure from "$lib/Figure.svelte";
