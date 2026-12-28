@@ -2,8 +2,8 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import type { SimulationState } from "./simulation";
 import { lerp } from "./utils";
-import vertexShader from "./shaders/vertex.glsl?raw";
-import fragmentShader from "./shaders/fragment.glsl?raw";
+import vertexShader from "./shaders/particles_vertex.glsl?raw";
+import fragmentShader from "./shaders/particles_fragment.glsl?raw";
 
 export class Renderer {
     particleAmount: number;
@@ -54,7 +54,11 @@ export class Renderer {
 
         this.scene = new THREE.Scene();
 
-        this.threeRenderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+        this.threeRenderer = new THREE.WebGLRenderer({
+            canvas: canvas,
+            antialias: true,
+            alpha: true 
+        });
         if (this.threeRenderer.capabilities.isWebGL2 == false) {
             throw new Error("WebGL2 not supported");
         }
@@ -186,6 +190,7 @@ export class Renderer {
         this.mesh.frustumCulled = false;
         this.scene.add(this.mesh);
 
+        this.threeRenderer.setClearColor(0x000000, 0);
         this.threeRenderer.render(this.scene, this.camera);
 
         this.aspectRatio = 1.0;
@@ -224,7 +229,7 @@ export class Renderer {
     }
 
     resize(width: number, height: number): void {
-        this.threeRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        this.threeRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 1));
         this.threeRenderer.setSize(width, height, false);
 
         this.aspectRatio = width / height;
@@ -339,10 +344,8 @@ export class Renderer {
         backgroundColor: string,
         dt: number
     ) {
-        this.scene.background = this.backgroundColor.setStyle(backgroundColor);
-
-        const backgroundColorGrayScale =
-            0.2126 * this.backgroundColor.r + 0.7152 * this.backgroundColor.g + 0.0722 * this.backgroundColor.b;
+        this.backgroundColor.setStyle(backgroundColor);
+        const backgroundColorGrayScale = 0.2126 * this.backgroundColor.r + 0.7152 * this.backgroundColor.g + 0.0722 * this.backgroundColor.b;
         this.darkMode = backgroundColorGrayScale < 0.5;
 
         this.camera.getWorldDirection(this.cameraDir);
