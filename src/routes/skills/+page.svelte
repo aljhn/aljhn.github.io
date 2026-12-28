@@ -1,5 +1,5 @@
 <script lang="ts">
-    import Meta from "$lib/Meta.svelte";
+    import Meta from "#lib/Meta.svelte";
 
     const beginner: string = "Beginner";
     const intermediate: string = "Intermediate";

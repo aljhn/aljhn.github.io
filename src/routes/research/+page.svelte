@@ -1,7 +1,7 @@
 <script lang="ts">
-    import Meta from "$lib/Meta.svelte";
-    import Sections from "$lib/Sections.svelte";
-    import Research from "$lib/Research.svelte";
+    import Meta from "#lib/Meta.svelte";
+    import Sections from "#lib/Sections.svelte";
+    import Research from "#lib/Research.svelte";
 
     const sections = [
         {
@@ -55,7 +55,7 @@
 
 <Meta title="Research" />
 
-<div class="mx-auto w-full max-w-5xl grid gap-8 px-5 pt-10 pb-20 lg:grid-cols-2">
+<div class="mx-auto grid w-full max-w-5xl gap-8 px-5 pt-10 pb-20 lg:grid-cols-2">
     <div>
         <Sections {sections} />
 

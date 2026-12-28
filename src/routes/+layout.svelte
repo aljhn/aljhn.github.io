@@ -1,11 +1,15 @@
 <script lang="ts">
     import "../app.css";
-    import Header from "$lib/Header.svelte";
+    import Header from "#lib/Header.svelte";
     import { onNavigate } from "$app/navigation";
 
     let { children } = $props();
 
-    onNavigate(() => {
+    onNavigate(({ shallow, type }) => {
+        if (shallow && type === "goto") {
+            return;
+        }
+
         if (!document.startViewTransition) {
             return;
         }

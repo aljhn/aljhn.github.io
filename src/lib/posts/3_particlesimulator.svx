@@ -5,15 +5,15 @@ date: 2026-08-28
 ---
 
 <script>
-    import ParticleCanvas from "$lib/particles/Canvas.svelte";
+    import ParticleCanvas from "#lib/particles/Canvas.svelte";
 
-    import Figure from "$lib/Figure.svelte";
-    import plot1 from "$lib/posts/images/p3/plot1.png?enhanced";
-    import plot1_dark from "$lib/posts/images/p3/plot1_dark.png?enhanced";
-    import plot2 from "$lib/posts/images/p3/plot2.png?enhanced";
-    import plot2_dark from "$lib/posts/images/p3/plot2_dark.png?enhanced";
-    import plot3 from "$lib/posts/images/p3/plot3.png?enhanced";
-    import plot3_dark from "$lib/posts/images/p3/plot3_dark.png?enhanced";
+    import Figure from "#lib/Figure.svelte";
+    import plot1 from "#lib/posts/images/p3/plot1.png?enhanced";
+    import plot1_dark from "#lib/posts/images/p3/plot1_dark.png?enhanced";
+    import plot2 from "#lib/posts/images/p3/plot2.png?enhanced";
+    import plot2_dark from "#lib/posts/images/p3/plot2_dark.png?enhanced";
+    import plot3 from "#lib/posts/images/p3/plot3.png?enhanced";
+    import plot3_dark from "#lib/posts/images/p3/plot3_dark.png?enhanced";
 </script>
 
 <div class="toc rounded-xl border border-bglight-2 shadow-xl bg-bglight-1 px-10 py-2 dark:bg-bgdark-1 dark:border-bgdark-2">

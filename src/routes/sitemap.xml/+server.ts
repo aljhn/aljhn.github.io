@@ -4,7 +4,7 @@ const site = "https://aljhn.github.io";
 const date = new Date().toISOString().split("T")[0];
 const pages = ["", "about", "quotes", "skills", "research", "posts"];
 
-const posts = import.meta.glob<{ metadata: { date: string } }>("$lib/posts/*.svx", { eager: true });
+const posts = import.meta.glob<{ metadata: { date: string } }>("#lib/posts/*.svx", { eager: true });
 
 export const prerender = true;
 

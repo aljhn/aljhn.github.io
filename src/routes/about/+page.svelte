@@ -1,6 +1,6 @@
 <script lang="ts">
-    import Meta from "$lib/Meta.svelte";
-    import Sections from "$lib/Sections.svelte";
+    import Meta from "#lib/Meta.svelte";
+    import Sections from "#lib/Sections.svelte";
 
     const sections = [
         {

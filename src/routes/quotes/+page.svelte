@@ -1,5 +1,5 @@
 <script lang="ts">
-    import Meta from "$lib/Meta.svelte";
+    import Meta from "#lib/Meta.svelte";
 
     const quotes: string[] = [
         "You're always higher up on mount stupid than you realize, even when Dunning-Kruger is taken into account.",
@@ -29,7 +29,7 @@
 
 <Meta title="Quotes" />
 
-<div class="mx-auto w-full max-w-5xl grid auto-rows-min gap-5 px-5 pt-10 pb-20">
+<div class="mx-auto grid w-full max-w-5xl auto-rows-min gap-5 px-5 pt-10 pb-20">
     <h2 class="text-textlight-1 dark:text-textdark-1 darkModeFade font-mono text-2xl font-semibold">Selected Quotes</h2>
     <p class="text-textlight-2 dark:text-textdark-2 darkModeFade">
         Interesting quotes sampled from various places on the internet. Order randomized.

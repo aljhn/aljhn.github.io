@@ -6,7 +6,7 @@ interface Post {
     };
 }
 
-const posts = import.meta.glob<Post>("$lib/posts/*.svx");
+const posts = import.meta.glob<Post>("#lib/posts/*.svx");
 
 export async function load() {
     const entries = (

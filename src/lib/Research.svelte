@@ -34,12 +34,15 @@
                     {#if paper.pdf != ""}
                         <a
                             class="text-linklight dark:text-linkdark mr-3 text-lg hover:underline"
-                            href={asset(paper.pdf)}>[PDF]</a
+                            href={asset(paper.pdf)}
                         >
+                            [PDF]
+                        </a>
                     {/if}
                     {#if paper.link != ""}
-                        <a class="text-linklight dark:text-linkdark text-lg hover:underline" href={paper.link}>[Link]</a
-                        >
+                        <a class="text-linklight dark:text-linkdark text-lg hover:underline" href={paper.link}>
+                            [Link]
+                        </a>
                     {/if}
                     <p class="text-md grow text-right">{paper.year}</p>
                 </div>

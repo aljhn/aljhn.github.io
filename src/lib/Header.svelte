@@ -13,11 +13,11 @@
 
     const links = [
         { url: resolve("/"), label: "Home" },
-        { url: resolve("/about"), label: "About" },
-        { url: resolve("/quotes"), label: "Quotes" },
-        { url: resolve("/skills"), label: "Skills" },
-        { url: resolve("/research"), label: "Research" },
-        { url: resolve("/posts"), label: "Posts" }
+        { url: resolve("about"), label: "About" },
+        { url: resolve("quotes"), label: "Quotes" },
+        { url: resolve("skills"), label: "Skills" },
+        { url: resolve("research"), label: "Research" },
+        { url: resolve("posts"), label: "Posts" }
     ];
 
     let darkModeState = $state(true);
@@ -78,8 +78,13 @@
 <header class="bg-bglight-2 text-textlight-1 dark:bg-bgdark-2 dark:text-textdark-1 darkModeFade font-mono">
     <div class="container mx-auto flex flex-col items-center py-2 lg:flex-row lg:justify-between">
         <div class="flex grow items-center">
-            <a href={resolve("/")}><img src="/images/Logo.svg" alt="Logo" width="75" height="75" /></a>
-            <a href={resolve("/")}><h1 class="px-2 text-2xl font-bold lg:text-3xl">Albert Johannessen</h1></a>
+            <a href={resolve("/")}>
+                <img src="/images/Logo.svg" alt="Logo" width="75" height="75" />
+            </a>
+
+            <a href={resolve("/")}>
+                <h1 class="px-2 text-2xl font-bold lg:text-3xl">Albert Johannessen</h1>
+            </a>
 
             <button
                 bind:this={dropdownMenuButton}
@@ -102,8 +107,10 @@
                             <a
                                 href={link.url}
                                 class="{currentTopPage === link.url ? 'font-extrabold' : 'font-medium'} hover:underline"
-                                aria-current={currentTopPage === link.url ? "page" : undefined}>{link.label}</a
+                                aria-current={currentTopPage === link.url ? "page" : undefined}
                             >
+                                {link.label}
+                            </a>
                         {/each}
 
                         <div
@@ -126,16 +133,20 @@
                             {/if}
                         </div>
 
-                        <a href="https://github.com/aljhn" aria-label="GitHub profile"
-                            ><Github width="32" height="32" /></a
-                        >
-                        <a href="https://www.linkedin.com/in/albertjohannessen/" aria-label="LinkedIn profile"
-                            ><Linkedin width="32" height="32" /></a
-                        >
+                        <a href="https://github.com/aljhn" aria-label="GitHub profile">
+                            <Github width="32" height="32" />
+                        </a>
+
+                        <a href="https://www.linkedin.com/in/albertjohannessen/" aria-label="LinkedIn profile">
+                            <Linkedin width="32" height="32" />
+                        </a>
+
                         <a
                             href="https://scholar.google.com/citations?user=Bo5FC8YAAAAJ"
-                            aria-label="Google Scholar profile"><Academic width="32" height="32" /></a
+                            aria-label="Google Scholar profile"
                         >
+                            <Academic width="32" height="32" />
+                        </a>
                     </div>
                 </div>
             </button>
@@ -146,8 +157,10 @@
                 <a
                     href={link.url}
                     class="p-1 text-lg {currentTopPage === link.url ? 'font-extrabold' : 'font-medium'} hover:underline"
-                    aria-current={currentTopPage === link.url ? "page" : undefined}>{link.label}</a
+                    aria-current={currentTopPage === link.url ? "page" : undefined}
                 >
+                    {link.label}
+                </a>
             {/each}
         </nav>
 
@@ -165,12 +178,12 @@
 
         <div class="hidden lg:flex lg:gap-1 lg:pl-3">
             <a href="https://github.com/aljhn" aria-label="GitHub profile"><Github width="32" height="32" /></a>
-            <a href="https://www.linkedin.com/in/albertjohannessen/" aria-label="LinkedIn profile"
-                ><Linkedin width="32" height="32" /></a
-            >
-            <a href="https://scholar.google.com/citations?user=Bo5FC8YAAAAJ" aria-label="Google Scholar profile"
-                ><Academic width="32" height="32" /></a
-            >
+            <a href="https://www.linkedin.com/in/albertjohannessen/" aria-label="LinkedIn profile">
+                <Linkedin width="32" height="32" />
+            </a>
+            <a href="https://scholar.google.com/citations?user=Bo5FC8YAAAAJ" aria-label="Google Scholar profile">
+                <Academic width="32" height="32" />
+            </a>
         </div>
     </div>
 </header>

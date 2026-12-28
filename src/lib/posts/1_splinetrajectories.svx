@@ -7,11 +7,11 @@ date: 2026-07-11
 <script>
     import { resolve } from "$app/paths";
 
-    import Figure from "$lib/Figure.svelte";
-    import plot1_1 from "$lib/posts/images/p1/plot_1_1.png?enhanced";
-    import plot1_1_dark from "$lib/posts/images/p1/plot_1_1_dark.png?enhanced";
-    import plot1_2 from "$lib/posts/images/p1/plot_1_2.png?enhanced";
-    import plot1_2_dark from "$lib/posts/images/p1/plot_1_2_dark.png?enhanced";
+    import Figure from "#lib/Figure.svelte";
+    import plot1_1 from "#lib/posts/images/p1/plot_1_1.png?enhanced";
+    import plot1_1_dark from "#lib/posts/images/p1/plot_1_1_dark.png?enhanced";
+    import plot1_2 from "#lib/posts/images/p1/plot_1_2.png?enhanced";
+    import plot1_2_dark from "#lib/posts/images/p1/plot_1_2_dark.png?enhanced";
 </script>
 
 <div class="toc rounded-xl border border-bglight-2 shadow-xl bg-bglight-1 px-10 py-2 dark:bg-bgdark-1 dark:border-bgdark-2">
