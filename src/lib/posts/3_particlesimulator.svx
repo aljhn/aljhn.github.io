@@ -42,19 +42,19 @@ date: 2026-08-28
 
 Imagine a set of particles moving around in 3-dimensional space, each following the dynamics of an ODE:
 
-$$
-\dot{\bm{x}} = f(t, \bm{x})
-$$
+```math
+\dot{\mathbf{x}} = f(t, \mathbf{x})
+```
 
 The behavior of each particle is then determined by the form of the dynamics. And there are of course a lot of different possibilities. A common way to look at the behavior is to look at the various equilibrium points and how they make the system behave.
 
 A linear autonomous system given as:
 
-$$
-\dot{\bm{x}} = \bm{A} \bm{x}
-$$
+```math
+\dot{\mathbf{x}} = \mathbf{A} \mathbf{x}
+```
 
-for some square matrix $\bm{A}$, will have its global behavior determined by the type of equilibrium point at the origin. But basically, most trajectories will either converge to the origin if the linear system is stable, or diverge to infinity for an unstable system (marginal stability being the third case).
+for some square matrix $``\mathbf{A}``$, will have its global behavior determined by the type of equilibrium point at the origin. But basically, most trajectories will either converge to the origin if the linear system is stable, or diverge to infinity for an unstable system (marginal stability being the third case).
 
 For visualization purposes, neither of the above are particularly interesting to look at. Which is where nonlinear dynamical systems come in, giving more interesting visuals. Global convergence to a single point, a periodic orbit, or divergence is still possible, which again depends on the dynamics.
 
@@ -77,15 +77,15 @@ Chaotic systems can be both discrete time, and continuous time. A lot of textboo
 
 The system is defined as the following 3-dimensional nonlinear ODE:
 
-$$
+```math
 \begin{align*}
 \dot{x} &= \sigma (y - x) \\
 \dot{y} &= x (\rho - z) - y \\
 \dot{z} &= x y - \beta z
 \end{align*}
-$$
+```
 
-with three parameters: $\sigma, \rho, \beta$. The specific values of these parameters will greatly influence the behavior of the overall system, containing multiple bifurcation points. The most common parameters to use for chaotic behavior are: $\sigma = 10, \rho = 28, \beta = 8 / 3$, which gives three unstable equilibrium points: the origin is always an equilibrium point, and two others in the centers of the two discs of the attractor.
+with three parameters: $`\sigma, \rho, \beta`$. The specific values of these parameters will greatly influence the behavior of the overall system, containing multiple bifurcation points. The most common parameters to use for chaotic behavior are: $`\sigma = 10, \rho = 28, \beta = 8 / 3`$, which gives three unstable equilibrium points: the origin is always an equilibrium point, and two others in the centers of the two discs of the attractor.
 
 <Figure
     src={plot1}
@@ -98,25 +98,25 @@ with three parameters: $\sigma, \rho, \beta$. The specific values of these param
 
 One thing that makes chaotic systems interesting from a more applied math perspective is that they are very hard to solve numerically. Computers can't represent real numbers, and rely on approximating them, typically with floating point numbers. But this leads to some inaccuracies from the quantization, and one of the key properties of chaotic systems is that a small error compounds to an exponentially increasing difference. This means that any numerical solution will eventually be too inaccurate to be of use after some integration time.
 
-So this could make it seem like fancy integration methods don't work, but they can still give a better prediction horizon than a more naive integrator. To see this, look at how error accumulates in chaotic systems. Start with trajectories $\bm{x}_1(t)$ and $\bm{x}_2(t)$ such that:
+So this could make it seem like fancy integration methods don't work, but they can still give a better prediction horizon than a more naive integrator. To see this, look at how error accumulates in chaotic systems. Start with trajectories $`\mathbf{x}_1(t)`$ and $`\mathbf{x}_2(t)`$ such that:
 
-$$
-\bm{\epsilon}(t) = \bm{x}_1(t) - \bm{x}_2(t)
-$$
+```math
+\mathbf{\epsilon}(t) = \mathbf{x}_1(t) - \mathbf{x}_2(t)
+```
 
-is the difference between them. If we assume that the initial error $\bm{\epsilon}(0) = \bm{x}_1(0) - \bm{x}_2(0)$ is small, then the Lyapunov exponent of the system $\lambda$ says that:
+is the difference between them. If we assume that the initial error $`\mathbf{\epsilon}(0) = \mathbf{x}_1(0) - \mathbf{x}_2(0)`$ is small, then the Lyapunov exponent of the system $`\lambda`$ says that:
 
-$$
-|| \bm{\epsilon}(t) || \approx || \bm{\epsilon}_0 || e^{\lambda t}
-$$
+```math
+|| \mathbf{\epsilon}(t) || \approx || \mathbf{\epsilon}_0 || e^{\lambda t}
+```
 
-We can then define a maximum acceptable error: $\epsilon_{\textrm{max}}$, and manipulate the equation above into this:
+We can then define a maximum acceptable error: $`\epsilon_{\textrm{max}}`$, and manipulate the equation above into this:
 
-$$
-t_{\textrm{max}} = \frac{1}{\lambda} \ln{\left( \frac{\epsilon_{\textrm{max}}}{|| \bm{\epsilon}_0 ||} \right)}
-$$
+```math
+t_{\textrm{max}} = \frac{1}{\lambda} \ln{\left( \frac{\epsilon_{\textrm{max}}}{|| \mathbf{\epsilon}_0 ||} \right)}
+```
 
-so if we can reduce $\epsilon_{\textrm{max}}$ from fancy integration methods, it will contribute to extending the prediction horizon $t_{\textrm{max}}$. Although it is logarithmic in the error, so increasing the horizon requires exponentially more effort from the integrator.
+so if we can reduce $`\epsilon_{\textrm{max}}`$ from fancy integration methods, it will contribute to extending the prediction horizon $`t_{\textrm{max}}`$. Although it is logarithmic in the error, so increasing the horizon requires exponentially more effort from the integrator.
 
 Also note that integration accuracy doesn't actually matter for visualizing it here, as all trajectories stay on the attractor anyways. Or put another way, it does matter for an individual trajectory, but not really for visualizing the attractor itself with a set of trajectories, which is kind of what this is building up to.
 

@@ -49,47 +49,47 @@ Let's first construct a continuous representation of the trajectories using spli
 
 ### Splines
 
-Given a set of $n$ states:
+Given a set of $`n`$ states:
 
-$$
+```math
 \begin{align*}
 & (t_0, \mathbf{p}_0, \mathbf{v}_0) \\
 & (t_1, \mathbf{p}_1, \mathbf{v}_1) \\
 & \dots \\
 & (t_{n - 1}, \mathbf{p}_{n - 1}, \mathbf{v}_{n - 1})
 \end{align*}
-$$
+```
 
-here assumed to be 3-dimensional, construct a function $\mathbf{f} : \mathbb{R} \rightarrow \mathbb{R}^3$ that perfectly hits each of these states:
+here assumed to be 3-dimensional, construct a function $`\mathbf{f} : \mathbb{R} \rightarrow \mathbb{R}^3`$ that perfectly hits each of these states:
 
-$$
+```math
 \begin{align*}
 \mathbf{f}(t_i) &= \mathbf{p}_i \\
 \mathbf{f}'(t_i) &= \mathbf{v}_i
 \end{align*}
-$$
+```
 
-for $i \in [0, n - 1]$.
+for $`i \in [0, n - 1]`$.
 
-As an intermediary step, let's start by assuming that the states are actually 1-dimensional. Using a polynomial $f$ to interpolate points is relatively easy. Given $n$ points, a polynomial of degree $n - 1$ can be used to perfectly fit each of these points. But higher-degree polynomials have a lot of problems (poor generalizability outside the points, numerical instability from high exponents, high variance to noise in the dataset). A spline is defined as a set of piecewise polynomials, consisting of many polynomials with a lower degree instead of one single high degree polynomial. Splines will often fix a lot of the mentioned issues, and can be considered a much more robust way to interpolate.
+As an intermediary step, let's start by assuming that the states are actually 1-dimensional. Using a polynomial $`f`$ to interpolate points is relatively easy. Given $`n`$ points, a polynomial of degree $`n - 1`$ can be used to perfectly fit each of these points. But higher-degree polynomials have a lot of problems (poor generalizability outside the points, numerical instability from high exponents, high variance to noise in the dataset). A spline is defined as a set of piecewise polynomials, consisting of many polynomials with a lower degree instead of one single high degree polynomial. Splines will often fix a lot of the mentioned issues, and can be considered a much more robust way to interpolate.
 
-For $n$ states, a spline would then be represented as $n - 1$ different polynomials $f_i$ defined on each interval: $[t_i, t_{i + 1}]$ such that:
+For $`n`$ states, a spline would then be represented as $`n - 1`$ different polynomials $`f_i`$ defined on each interval: $`[t_i, t_{i + 1}]`$ such that:
 
-$$
+```math
 \begin{align*}
 f_i(t_i) &= p_i \\
 f_i(t_{i + 1}) &= p_{i + 1}
 \end{align*}
-$$
+```
 
-This means that the spline segments are continuous on the knot points $p_i$. If the velocity constraints are added in:
+This means that the spline segments are continuous on the knot points $`p_i`$. If the velocity constraints are added in:
 
-$$
+```math
 \begin{align*}
 f_i'(t_i) &= v_i \\
 f_i'(t_{i + 1}) &= v_{i + 1}
 \end{align*}
-$$
+```
 
 then the splines also have a continuous first derivative on the knot points.
 
@@ -101,30 +101,30 @@ Many physical systems modeled with Newton's second law will typically have a con
 
 This then motivates the use of spline segments with cubic polynomials:
 
-$$
+```math
 f_i(t) = a_i t^3 + b_i t^2 + c_i t + d_i
-$$
+```
 
 which means that acceleration will be continuous within each spline segment, but can be discontinuous between them.
 
-A cubic polynomial has 4 coefficients. Given positions and velocities at 2 knot points, this results in $4$ equations:
+A cubic polynomial has 4 coefficients. Given positions and velocities at 2 knot points, this results in $`4`$ equations:
 
-$$
+```math
 \begin{align*}
 f_i(t_i) &= a_i t_i^3 + b_i t_i^2 + c_i t_i + d_i &= p_i \\
 f_i(t_{i + 1}) &= a_i t_{i + 1}^3 + b_i t_{i + 1}^2 + c_i t_{i + 1} + d_i &= p_{i + 1} \\
 f_i'(t_i) &= 3 a_i t_i^2 + 2 b_i t_i + c_i &= v_i \\
 f_i'(t_{i + 1}) &= 3 a_i t_{i + 1}^2 + 2 b_i t_{i + 1} + c_i &= v_{i + 1}
 \end{align*}
-$$
+```
 
-and $4$ unknowns. Rewrite as a linear system:
+and $`4`$ unknowns. Rewrite as a linear system:
 
-$$
+```math
 \begin{bmatrix} t_i^3 & t_i^2 & t_i & 1 \\ t_{i + 1}^3 & t_{i + 1}^2 & t_{i + 1} & 1 \\ 3 t_i^2 & 2 t_i & 1 & 0 \\ 3 t_{i + 1}^2 & 2 t_{i + 1} & 1 & 0 \end{bmatrix} \begin{bmatrix} a_i \\ b_i \\ c_i \\ d_i \end{bmatrix} = \begin{bmatrix} p_i \\ p_{i + 1} \\ v_i \\ v_{i + 1} \end{bmatrix}
-$$
+```
 
-which is solvable as long as $t_i \neq t_{i + 1}$, and can be solved symbolically to get explicit expressions for the coefficients of each spline segment. Alternatively with numerical solvers.
+which is solvable as long as $`t_i \neq t_{i + 1}`$, and can be solved symbolically to get explicit expressions for the coefficients of each spline segment. Alternatively with numerical solvers.
 
 <Figure
     src={plot1_2}
@@ -137,72 +137,72 @@ which is solvable as long as $t_i \neq t_{i + 1}$, and can be solved symbolicall
 
 Right now the timepoints are assumed to be any value, as long as they are sorted in ascending order. Sometimes the timepoints can get relatively large, which can lead to some numerical errors. Something that would simplify some calculations and numerical problems is to normalize the time between intervals to always go from 0 to 1.
 
-Define a normalized time $u_i$ as:
+Define a normalized time $`u_i`$ as:
 
-$$
+```math
 u_i(t) = \frac{t - t_i}{t_{i+1} - t_i}
-$$
+```
 
-for $t \in [t_i, t_{i + 1}]$. Then define the new spline segment polynomial:
+for $`t \in [t_i, t_{i + 1}]`$. Then define the new spline segment polynomial:
 
-$$
+```math
 F_i(u_i) = a_i u_i^3 + b_i u_i^2 + c_i u_i + d_i
-$$
+```
 
 such that:
 
-$$
+```math
 \begin{align*}
 f_i(t) &= F_i(u_i(t)) \\
 f_i'(t) &= F_i'(u_i(t)) \cdot u_i'(t) = \frac{F_i'(u_i(t))}{t_{i + 1} - t_i}
 \end{align*}
-$$
+```
 
 Can then define:
 
-$$
+```math
 \begin{align*}
 m_i = (t_{i + 1} - t_i) v_i
 m_{i + 1} = (t_{i + 1} - t_i) v_{i + 1}
 \end{align*}
-$$
+```
 
 for each spline segment. This leads to a simpler form:
 
-$$
+```math
 \begin{bmatrix} 0 & 0 & 0 & 1 \\ 1 & 1 & 1 & 1 \\ 0 & 0 & 1 & 0 \\ 3 & 2 & 1 & 0 \end{bmatrix} \begin{bmatrix} a_i \\ b_i \\ c_i \\ d_i \end{bmatrix} = \begin{bmatrix} p_i \\ p_{i + 1} \\ m_i \\ m_{i + 1} \end{bmatrix}
-$$
+```
 
 This approach turns out to be equivalent to a cubic Hermite spline, which uses a set of basis functions to define the polynomial:
 
-$$
+```math
 \begin{align*}
 F_i(u_i) &= (2 u_i^3 - 3 u_i^2 + 1) p_i \\
 & + (u_i^3 - 2 u_i^2 + u_i) m_i \\
 & + (-2 u_i^3 + 3 u_i^2) p_{i + 1} \\
 & + (u_i^3 - u_i^2) m_{i + 1}
 \end{align*}
-$$
+```
 
 Expanding the above expression and collecting the terms for the coefficients can be shown to lead to the same result as solving the linear system.
 
 Cubic Hermite splines are a relatively standard way of doing it, so mentioned here for completeness. It is often convenient to not have to rescale the timepoints, so the initial approach is going to be the one used forward.
 
-An alternative is to just use $u_i(t) = t - t_i$, as this avoids the rescaling, but could still fix a lot of the numerical problems.
+An alternative is to just use $`u_i(t) = t - t_i`$, as this avoids the rescaling, but could still fix a lot of the numerical problems.
 
 ### 3D Splines
 
-Let's now go back to the original 3-dimensional trajectories. Extending splines to work in $3$ dimensions is as easy as using a separate spline for each coordinate, and concatenating in a vector. Each spline segment is found by independently estimating the coefficients for that segment and coordinate. For cubic splines this becomes:
+Let's now go back to the original 3-dimensional trajectories. Extending splines to work in $`3`$ dimensions is as easy as using a separate spline for each coordinate, and concatenating in a vector. Each spline segment is found by independently estimating the coefficients for that segment and coordinate. For cubic splines this becomes:
 
-$$
+```math
 \mathbf{f}_i(t) = \begin{bmatrix} x_i(t) \\ y_i(t) \\ z_i(t) \end{bmatrix} = \begin{bmatrix} a_{x, i} t^3 + b_{x, i} t^2 + c_{x, i} t + d_{x, i} \\ a_{y, i} t^3 + b_{y, i} t^2 + c_{y, i} t + d_{y, i} \\ a_{z, i} t^3 + b_{z, i} t^2 + c_{z, i} t + d_{z, i} \end{bmatrix}
-$$
+```
 
 Another way to interpret 3D splines is as follows:
 
-$$
+```math
 \mathbf{f}_i(t) = \begin{bmatrix} a_{x, i} \\ a_{y, i} \\ a_{z, i} \end{bmatrix} t^3 + \begin{bmatrix} b_{x, i} \\ b_{y, i} \\ b_{z, i} \end{bmatrix} t^2 + \begin{bmatrix} c_{x, i} \\ c_{y, i} \\ c_{z, i} \end{bmatrix} t + \begin{bmatrix} d_{x, i} \\ d_{y, i} \\ d_{z, i} \end{bmatrix}
-$$
+```
 
 meaning one cubic spline with the coefficients as vectors. This is of course the same mathematically, but can be important to consider when implementing it in code. Basically vector of splines vs spline of vectors.
 
@@ -210,9 +210,9 @@ meaning one cubic spline with the coefficients as vectors. This is of course the
 
 Let's use a standard cubic polynomial as an example:
 
-$$
+```math
 f(t) = a t^3 + b t^2 + c t + d
-$$
+```
 
 To evaluate this polynomial naively, an algorithm can look like this:
 
